@@ -1,0 +1,26 @@
+[project]
+name = "eleata-verify"
+version = "0.1.0"
+description = "Calibrated abstention LAYER for claim verifiers — calibrated confidence + conformal risk SLA (eleata verify() umbrella)"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+api = ["fastapi", "pydantic", "uvicorn"]
+legal = ["transformers", "torch"]      # Toga NLI base verifier
+mcp = ["mcp"]
+crypto = ["cryptography"]              # Ed25519 audit_token (optional; core never requires it)
+cli = ["jmespath", "cryptography"]     # eleata CLI: map (jmespath) + verify-audit (cryptography)
+dev = ["pytest", "scikit-learn", "scipy", "jmespath", "cryptography"]
+
+[project.scripts]
+eleata-verify-api = "eleata_verify.api:app"
+eleata = "eleata_verify.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

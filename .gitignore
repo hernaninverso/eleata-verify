@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+results_*.json
+*.sqlite
+.pytest_cache/
+# window B (domain adapters) generated dogfood data — reproducible from eval/*_gen.py
+eval/dogfood_*_pairs.jsonl
+eval/*_arrays*.npz
